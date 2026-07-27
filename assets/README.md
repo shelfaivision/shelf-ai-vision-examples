@@ -8,4 +8,8 @@ datasets and contains no intentionally recognizable trademarks.
 Vision demo endpoint for that image on July 27, 2026. Detection output can
 change as the service models evolve.
 
-Both files are included with this repository under its MIT license.
+`logo.svg`, `github-avatar.png`, and `social-preview.png` are Shelf AI Vision
+brand assets used by this repository and its GitHub profile.
+
+All files in this directory are included with the repository under its MIT
+license.

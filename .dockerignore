@@ -10,6 +10,7 @@ __pycache__
 build
 dist
 assets/app-preview.png
+assets/github-avatar.png
 assets/social-preview.png
 assets/sample-shelf.jpg
 assets/sample-shelf-annotated.jpg
