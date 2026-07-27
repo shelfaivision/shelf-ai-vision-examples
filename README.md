@@ -27,6 +27,10 @@ Choose between:
 The example sends exactly one API request when you click Run. It does not
 automatically retry and spend another request after an error.
 
+Want to see an annotated result before getting an API key?
+[Try the live browser demo](https://shelfaivision.com/#try-demo), then return
+here when you are ready to integrate structured analysis or visualization.
+
 ## Example result
 
 The repository includes a brand-neutral synthetic shelf image and the
@@ -36,7 +40,10 @@ annotated response returned by Shelf AI Vision:
 | --- | --- |
 | ![Synthetic retail shelf input](assets/sample-shelf.jpg) | ![Shelf AI Vision annotated result](assets/sample-shelf-annotated.jpg) |
 
-The example output contains 75 detected shelf items. See
+The example output contains 75 detected shelf items. The primary preview uses
+the public demo's label-limited renderer for readability. You can also inspect
+the [full authenticated `/v1/visualize` PNG](assets/sample-shelf-visualize-full.png),
+which preserves detailed labels for all 75 detections. See
 [assets/README.md](assets/README.md) for provenance.
 
 ## Quick start
@@ -108,10 +115,10 @@ surfaces the most useful fields:
 | --- | --- |
 | `bbox_xyxy` | Product bounding box in source-image pixels |
 | `detection_score` | Detector confidence |
-| `product_type` | Product category such as `energy_drink` |
-| `packaging_format` | Package shape such as `can` or `bottle` |
-| `packaging_material` | Material such as `metal`, `plastic`, or `glass` |
-| `storage_class` | Storage category such as `ambient_shelf_stable` |
+| `final_classes.product_type` | Product category such as `energy_drink` |
+| `final_classes.packaging_format` | Package shape such as `can` or `bottle` |
+| `final_classes.packaging_material` | Material such as `metal`, `plastic`, or `glass` |
+| `final_classes.storage_class` | Storage category such as `ambient_shelf_stable` |
 
 The raw JSON response remains available in an expandable panel and can be
 downloaded from the app. See the

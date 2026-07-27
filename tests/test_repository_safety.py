@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+THIS_FILE = Path(__file__).resolve()
 TEXT_SUFFIXES = {
     "",
     ".css",
@@ -21,14 +22,24 @@ TEXT_SUFFIXES = {
 
 
 def repository_text_files() -> list[Path]:
-    ignored_parts = {".git", ".pytest_cache", ".ruff_cache", ".venv", "__pycache__"}
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    ).stdout.split(b"\0")
+    tracked_paths = (
+        ROOT / raw_path.decode("utf-8", errors="surrogateescape")
+        for raw_path in tracked
+        if raw_path
+    )
+
     return [
         path
-        for path in ROOT.rglob("*")
+        for path in tracked_paths
         if path.is_file()
         and path.suffix in TEXT_SUFFIXES
-        and not ignored_parts.intersection(path.parts)
-        and path != Path(__file__)
+        and path != THIS_FILE
     ]
 
 
@@ -85,3 +96,14 @@ def test_public_links_use_https() -> None:
     assert "https://shelfaivision.com" in readme
     assert "https://docs.shelfaivision.com" in readme
     assert "https://rapidapi.com/Erasable5040/api/shelf-ai-vision" in readme
+
+
+def test_readme_documents_nested_class_fields_and_live_demo() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert "https://shelfaivision.com/#try-demo" in readme
+    assert "assets/sample-shelf-visualize-full.png" in readme
+    assert "`final_classes.product_type`" in readme
+    assert "`final_classes.packaging_format`" in readme
+    assert "`final_classes.packaging_material`" in readme
+    assert "`final_classes.storage_class`" in readme
