@@ -1,0 +1,17 @@
+.env
+.git
+.github
+.pytest_cache
+.ruff_cache
+.venv
+__pycache__
+*.pyc
+*.egg-info
+build
+dist
+assets/app-preview.png
+assets/social-preview.png
+assets/sample-shelf.jpg
+assets/sample-shelf-annotated.jpg
+assets/README.md
+tests
